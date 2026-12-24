@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>牛大王一二与猪八布 · 形象预览</title>
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0; min-height:100svh; display:grid; place-items:center; color:#42261f; background:#fff7ed; font:16px "Microsoft YaHei",system-ui,sans-serif}
+    main {width:min(94vw,1050px); min-width:min(92vw,460px); padding:18px 0}
+    header,footer,nav {display:flex; align-items:center; gap:8px}
+    header,footer {justify-content:space-between; flex-wrap:wrap}
+    h1 {margin:0; font-size:clamp(19px,3vw,27px); letter-spacing:.04em}
+    .mark {display:inline-block; height:13px; width:13px; border-radius:50%; background:#e34b3e; margin-right:12px; box-shadow:0 0 0 4px #fce0ce; vertical-align:2px}
+    button,a {border:1px solid #e0c7b0; font:inherit; color:inherit; cursor:pointer; border-radius:30px; background:transparent; padding:9px 16px; text-decoration:none}
+    figure {position:relative; overflow:hidden; width:min(100%, calc(max(300px, 100svh - 180px) * var(--ratio, 1.36))); margin:16px auto}
+    canvas {display:block; width:100%; height:auto}
+    figure img {position:absolute; max-width:none; height:auto; pointer-events:none}
+    figure:has(img:not([hidden])) canvas {visibility:hidden}
+    .actions {display:flex;gap:8px}
+    button:hover,a:hover {background:#f9e7d6}
+    [aria-pressed=true],[aria-pressed=true]:hover {color:white; background:#482920; border-color:#482920}
+    a {background:#ffdf87; border-color:#f8ce67; font-weight:bold}
+    @media(max-width:590px){header {gap:12px;justify-content:center}}
+    @media(max-width:870px){footer,nav {justify-content:center;flex-wrap:wrap} button,a {padding:8px 10px; font-size:14px} a {margin-top:12px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1><span class="mark"></span>牛大王一二与猪八布</h1><div class="actions">
+        <button id="compare" hidden aria-pressed="false" aria-controls="original">对照原图</button>
+        <button id="save">保存透明 PNG</button>
+      </div>
+    </header>
+    <figure>
+      <canvas id="portraits" width="1800" height="960" role="img" aria-label="牛大王一二和猪八布的全身装扮和桌面坐姿"></canvas>
+      <img id="original" alt="本地参考图" hidden>
+    </figure>
+    <footer>
+      <nav aria-label="选择预览姿势">
+        <button data-mode="rest">双人全身</button>
+        <button data-mode="seat">画圈</button>
+        <button data-mode="pout">委屈</button>
+        <button data-mode="smile">笑脸</button>
+        <button data-mode="sleep">酣睡</button>
+        <button data-mode="happy">贴贴</button>
+        <button data-mode="desk">键盘坐姿</button>
+      </nav>
+      <a href="./index.html">试试敲键盘 ↗</a>
+    </footer>
+  </main>
+  <script type="module" src="./src/portraitPreview.ts"></script>
+</body>
+</html>

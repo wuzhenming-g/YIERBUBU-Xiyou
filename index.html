@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>一二和布布 · 开发版</title>
+  </head>
+  <body>
+    <main class="bear-app">
+      <header class="scene-header">
+        <h1>西游搭档 · 桌宠预览</h1>
+        <a class="portrait-link" href="./portraits.html">查看全身</a>
+        <fieldset id="characters">
+          <legend class="visually-hidden">选择角色</legend>
+          <label><input type="radio" name="character" value="一二" /><span>牛大王一二</span></label>
+          <label><input type="radio" name="character" value="布布" checked /><span>猪八布</span></label>
+        </fieldset>
+        <label class="projection-setting"><input id="pet-key-projection" type="checkbox"> 按键投影</label>
+        <label class="layout-setting">
+          键盘布局
+          <select id="pet-keyboard-layout">
+            <option value="87" selected>87 键</option>
+            <option value="98">98 键</option>
+            <option value="104">104 键</option>
+            <option value="108">108 键</option>
+          </select>
+        </label>
+      </header>
+      <div class="scene-stage">
+        <canvas id="bear-scene" width="600" height="500" role="img" aria-label="布布坐在键盘上，用树枝敲键">
+          一二和布布的动画需要浏览器支持 Canvas。
+        </canvas>
+        <div id="key-projections" aria-hidden="true"></div>
+        <button id="rest-reminder-acknowledge" type="button" hidden><span class="visually-hidden">点我伸懒腰</span></button>
+      </div>
+      <p class="bear-hint">移动鼠标，看它的眼睛跟着你转。敲键盘或点键帽，让它挥动树枝。也可以揉揉头、捏捏左脸。</p>
+      <p id="press-status" class="visually-hidden" role="status"></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
